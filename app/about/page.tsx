@@ -1,7 +1,9 @@
 import React from 'react'
 
 
-function home() {
+
+
+function about() {
   return (
     <div>
       about page
@@ -9,4 +11,4 @@ function home() {
   )
 }
 
-export default home
+export default about
