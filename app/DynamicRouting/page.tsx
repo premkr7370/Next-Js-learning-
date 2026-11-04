@@ -31,7 +31,7 @@
 //       )
 // }
 
-export async function generateMetadata({params}:{param:Promise<{id:string}>}){
+export async function generateMetadata({params}:{params:Promise<{id:string}>}){
   const {id}=await params;
   const res = await fetch(`https://jsonplaceholder.typicode.com/postts/${id}`);
   const data = await res.json();

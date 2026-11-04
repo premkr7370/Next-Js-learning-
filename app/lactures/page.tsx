@@ -1,11 +1,11 @@
-// import React from 'react'
+import React from 'react'
 
-// function Lacturehome() {
-//   return (
-//     <div>
-//       home of the lacture
-//     </div>
-//   )
-// }
+function Lacturehome() {
+  return (
+    <div>
+      home of the lacture
+    </div>
+  )
+}
 
-// export default Lacturehome
+export default Lacturehome
