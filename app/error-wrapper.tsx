@@ -1,33 +1,43 @@
+// 
+
+
 'use client';
-import "./globals.css"
-import {useState} from "react";
 
-interface WrapperProps{
-      children:React.ReactNode;
-}
-const ErrorSimulator=({
-      message ="An error occurred",
-}:{message ?:string})=>{
-      const [error,setError]=useState(false)
-      if (error) throw new Error (message);
+import { useState } from "react";
 
-      return (
-            <button 
-                title="Simulate an error"
-                className="bg-red-950 text-red-500 rounded p-1 leading-none"
-                onClick={()=>setError(true)}>
-                  get Error
-                </button>
-      )
+interface WrapperProps {
+  children: React.ReactNode;
 }
 
-export const ErrorWrapper =({children}:WrapperProps)=>{
-      return(
-            <div>
-                  <div>
-                        <ErrorSimulator message="Simulated error in root layout"/>
-                  </div>
-                  {children}
-            </div>
-      )
+interface ErrorSimulatorProps {
+  message?: string;
 }
+
+const ErrorSimulator = ({
+  message = "An error occurred",
+}: ErrorSimulatorProps) => {
+  const [error, setError] = useState(false);
+
+  if (error) {
+    throw new Error(message);
+  }
+
+  return (
+    <button
+      title="Simulate an error"
+      className="bg-red-950 text-red-500 rounded p-1 leading-none"
+      onClick={() => setError(true)}
+    >
+      Get Error
+    </button>
+  );
+};
+
+export const ErrorWrapper = ({ children }: WrapperProps) => {
+  return (
+    <div>
+      <ErrorSimulator message="Simulated error in root layout" />
+      {children}
+    </div>
+  );
+};
